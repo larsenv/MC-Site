@@ -471,7 +471,6 @@ transform: rotate(360deg);
 @media only screen and (min-width: 601px) {
   .feature-card h2 {
     font-size: clamp(1.15rem, 1.7vw, 1.5rem) !important;
-    white-space: nowrap;
   }
 }
 
@@ -504,3 +503,13 @@ transform: rotate(360deg);
 @keyframes barrelRoll {
   100% { transform: rotate(360deg); }
 }
+
+/* Materialize 2 dropped the 1.x colour palette that this markup still uses. */
+.grey.darken-4 { background-color: #212121 !important; }
+.blue.darken-2 { background-color: #1976d2 !important; }
+.white-text { color: #fff !important; }
+.grey-text { color: #9e9e9e !important; }
+.grey-text.text-lighten-1 { color: #bdbdbd !important; }
+
+/* Materialize 2 spans .col.m4 four grid tracks; this grid only has three. */
+.feature-grid > .col { grid-column: auto !important; }
