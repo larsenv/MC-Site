@@ -17,7 +17,8 @@
 # Build settings
 title: MarioCube
 email: admin@mariocube.com
-url: "https://mariocube.com/"
+url: "https://mariocube.com"
+lang: en_US
 description: >- # this means to ignore newlines until next field
   MarioCube is the premier repository for Wii and GameCube modding, homebrew, and preservation.
   Explore our comprehensive collection of files, manuals, and community resources.
@@ -26,7 +27,7 @@ logo: /images/MarioCube.png
 social:
   name: MarioCube
   links:
-    - https://discord.gg/mariocube
+    - https://discord.gg/amExupweFW
 
 defaults:
   -
@@ -36,7 +37,20 @@ defaults:
       layout: "default"
       # Sites have their own title to show.
       title: "MarioCube"
+      image: /images/MarioCube.png
 markdown: kramdown
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
+
+# Development files that should not be published with the site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - tests
+  - test-results

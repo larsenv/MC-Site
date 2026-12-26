@@ -129,13 +129,13 @@
     U: ['##....##','##....##','##....##','##....##','##....##','##....##','##....##','##....##','##....##','.######.','..####..'],
     D: ['######..','#######.','##...###','##....##','##....##','##....##','##....##','##....##','##...###','#######.','######..']
   };
-  const GH = 11, GG = 2, LGAP = 2, KERN = { F: 2 };   // glyph height, letter gap, line gap (cells); extra gap after F so the tilt never makes it touch the O (keep even so rows stay on the grid)
+  const GH = 11, GG = 2, LGAP = 2, KERN = { F: -1 };   // glyph height, letter gap, line gap (cells); the F's open lower half reads as extra space, so it sits one cell from the O
   function buildBits() {
     const lines = ['NOT', 'FOUND'], cells = [];
     const widths = lines.map(t => [...t].reduce((w, ch, i) => w + GLYPH[ch][0].length + (i < t.length - 1 ? GG + (KERN[ch] || 0) : 0), 0));
     const W = Math.max(...widths), H = 2 * GH + LGAP;
     lines.forEach((t, li) => {
-      let x = (W - widths[li]) / 2;                          // both widths are even, so this is a whole number
+      let x = Math.floor((W - widths[li]) / 2);              // whole cells, so rows stay on the grid
       for (const ch of t) {
         GLYPH[ch].forEach((row, r) => [...row].forEach((v, c) => { if (v === '#') cells.push([x + c, li * (GH + LGAP) + r]); }));
         x += GLYPH[ch][0].length + GG + (KERN[ch] || 0);

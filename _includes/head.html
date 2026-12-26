@@ -1,8 +1,22 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   {% seo %}
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "{{ site.url }}/#organization",
+    "name": "{{ site.title }}",
+    "url": "{{ site.url }}/",
+    "logo": "{{ site.url }}{{ site.logo }}",
+    "email": "{{ site.email }}",
+    "sameAs": {{ site.social.links | jsonify }}
+  }
+  </script>
+  {% endif %}
 
   <!-- Additional Meta tags for SEO -->
 	<meta name="keywords" content="Nintendo, Wii, GameCube, Modding, Homebrew, WADs, ROMs, Preservation">

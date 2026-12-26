@@ -1,0 +1,23 @@
+# MarioCube
+
+> MarioCube is a preservation site for Nintendo Wii and GameCube homebrew, WADs, development tools and manuals.
+
+## Sites
+
+- [Home](https://mariocube.com/): overview and links.
+- [Repository](https://repo.mariocube.com/): browsable file repository.
+- [Wii manuals](https://manual.mariocube.com/): scanned Wii, WiiWare and Virtual Console instruction manuals.
+- [Games](https://games.mariocube.com/)
+
+## Repository sections
+
+- [Development tools](https://repo.mariocube.com/SDK/)
+- [Wii homebrew](https://repo.mariocube.com/Wii/Homebrew/)
+- [Wii and GameCube PC applications](https://repo.mariocube.com/Wii/PC%20Applications/)
+- [WADs](https://repo.mariocube.com/WADs/)
+- [Wallpapers and assets](https://repo.mariocube.com/Wallpapers/)
+
+## Contact
+
+- Email: admin@mariocube.com
+- Discord: https://discord.gg/amExupweFW

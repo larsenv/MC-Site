@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('parallax section 2 visibility and content', async ({ page }) => {
-  await page.goto('http://localhost:8080/');
+  await page.goto('/');
   
   const parallax2 = page.locator('#parallax-section-2');
   await expect(parallax2).toBeVisible();
@@ -13,8 +13,8 @@ test('parallax section 2 visibility and content', async ({ page }) => {
   const naturalWidth = await img.evaluate(el => el.naturalWidth);
   expect(naturalWidth).toBeGreaterThan(0);
   
-  // Check if "What You Can Find Here" text is visible and has shadow (indirectly by class)
-  const header = page.locator('h2:has-text("What You Can Find Here")');
+  // Check if the repository heading text is visible and has shadow (indirectly by class)
+  const header = page.locator('h2:has-text("Explore the MarioCube Repository")');
   await expect(header).toBeVisible();
   await expect(header).toHaveClass(/shadow-text/);
   

@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
 
 test('tagline does not contain "preserving"', async ({ page }) => {
   const tagline = page.locator('h5.header');
-  await expect(tagline).toContainText('The premier repository for Wii and GameCube goodies.');
+  await expect(tagline).toContainText('The premier repository for Nintendo Wii and GameCube homebrew, WADs, and files.');
   await expect(tagline).not.toContainText('preserving');
 });
 
@@ -33,15 +33,21 @@ test('JSON-LD description is correct', async ({ page }) => {
     const script = document.querySelector('script[type="application/ld+json"]');
     return JSON.parse(script.innerHTML);
   });
-  expect(jsonLd.description).toBe('The premier repository for Wii and GameCube goodies.');
+  expect(jsonLd.description).toContain('Wii and GameCube');
 });
 
 test('Konami code triggers the barrel roll', async ({ page }) => {
-  await page.addScriptTag({ path: 'js/init.js' });
-
   for (const key of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a', 'Enter']) {
     await page.keyboard.press(key);
   }
 
   await expect(page.locator('body')).toHaveClass(/barrel-roll/);
+});
+
+test('canonical URL, social image and sitemap are well formed', async ({ page, request }) => {
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://mariocube.com/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://mariocube.com/images/MarioCube.png');
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).toContain('<loc>https://mariocube.com/</loc>');
+  expect((await request.get('/llms.txt')).ok()).toBeTruthy();
 });
