@@ -31,7 +31,7 @@ test('Materialize v2.3.3 is loaded', async ({ page }) => {
 test('JSON-LD description is correct', async ({ page }) => {
   const jsonLd = await page.evaluate(() => {
     const script = document.querySelector('script[type="application/ld+json"]');
-    return JSON.parse(script.innerHTML);
+    return JSON.parse(script.textContent);
   });
   expect(jsonLd.description).toContain('Wii and GameCube');
 });
