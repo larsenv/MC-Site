@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+const { test, expect } = require('@playwright/test');
 
 test('parallax section 2 visibility and content', async ({ page }) => {
   await page.goto('/');

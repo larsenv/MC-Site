@@ -8,13 +8,14 @@ source 'https://rubygems.org'
 #
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
-gem 'jekyll'
+gem 'jekyll', '~> 4.4'
 gem 'minima'
 gem 'csv'
 gem 'bigdecimal'
+gem 'logger'
 
 # If you have any plugins, put them here!
 group :jekyll_plugins do
-  gem 'github-pages'
   gem 'jekyll-sitemap'
+  gem 'jekyll-seo-tag'
 end

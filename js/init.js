@@ -1,5 +1,4 @@
 document.addEventListener('DOMContentLoaded', function() {
-  console.log('Initializing components...');
   // Initialize Sidenav
   var sidenavElems = document.querySelectorAll('.sidenav');
   M.Sidenav.init(sidenavElems);

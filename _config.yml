@@ -52,5 +52,6 @@ exclude:
   - package.json
   - package-lock.json
   - playwright.config.js
+  - scripts
   - tests
   - test-results

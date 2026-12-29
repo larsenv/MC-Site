@@ -1,6 +1,6 @@
-import { defineConfig, devices } from '@playwright/test';
+const { defineConfig, devices } = require('@playwright/test');
 
-export default defineConfig({
+module.exports = defineConfig({
   testDir: './tests',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -8,12 +8,12 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'list',
   use: {
-    baseURL: 'http://localhost:8080',
+    baseURL: 'http://127.0.0.1:8080',
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'jekyll build && npx http-server _site -p 8080 -c-1',
-    url: 'http://localhost:8080',
+    command: 'bundle exec jekyll build && node scripts/serve.js',
+    url: 'http://127.0.0.1:8080',
     reuseExistingServer: !process.env.CI,
   },
   projects: [
