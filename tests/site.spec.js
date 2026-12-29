@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('tagline does not contain "preserving"', async ({ page }) => {
-  const tagline = page.locator('h5.header');
+  const tagline = page.locator('p.tagline');
   await expect(tagline).toContainText('The premier repository for Nintendo Wii and GameCube homebrew, WADs, and files.');
   await expect(tagline).not.toContainText('preserving');
 });

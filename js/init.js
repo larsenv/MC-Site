@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
+  if (typeof M === 'undefined') return;
+
   // Initialize Sidenav
   var sidenavElems = document.querySelectorAll('.sidenav');
   M.Sidenav.init(sidenavElems);

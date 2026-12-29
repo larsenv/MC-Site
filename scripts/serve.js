@@ -40,6 +40,12 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (decoded.includes('\0')) {
+    res.writeHead(400);
+    res.end('Bad Request');
+    return;
+  }
+
   let filePath = path.resolve(ROOT, '.' + decoded);
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
     res.writeHead(403);
@@ -49,6 +55,16 @@ const server = http.createServer((req, res) => {
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
     filePath = path.join(filePath, 'index.html');
+  }
+
+  if (fs.existsSync(filePath)) {
+    const real = fs.realpathSync(filePath);
+    if (!real.startsWith(ROOT + path.sep) && real !== ROOT) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
+    filePath = real;
   }
 
   fs.readFile(filePath, (err, data) => {
