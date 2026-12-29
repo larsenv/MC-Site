@@ -1,3 +1,5 @@
+@charset "UTF-8";
+
 .blue-text {
   color: #2196f3;
 }
@@ -10,43 +12,43 @@
  * Made By MaterializeCSS.com
  */
 
-@charset "UTF-8";
-
 @font-face {
-    font-family: 'rodin';
-    src: url('/css/RodinNTLGPro-DB-Extended.woff2') format('woff2'),
-         url('/css/RodinNTLGPro-DB-Extended.woff') format('woff');
-    font-weight: 400;
+  font-family: 'rodin';
+  src: url('/css/RodinNTLGPro-DB-Extended.woff2') format('woff2'),
+       url('/css/RodinNTLGPro-DB-Extended.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'rodin';
-    src: url('/css/RodinNTLGPro-B-Extended.woff2') format('woff2'),
-         url('/css/RodinNTLGPro-B-Extended.woff') format('woff');
-    font-weight: 700;
+  font-family: 'rodin';
+  src: url('/css/RodinNTLGPro-B-Extended.woff2') format('woff2'),
+       url('/css/RodinNTLGPro-B-Extended.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
 }
 
 html {
-    font-family: 'rodin';
-    margin: 0;
-    padding: 0;
-    background-color: #333;
+  font-family: 'rodin', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #333;
+  color: #c0c0c0;
 }
 
 body {
-    display: flex;
-    min-height: 100vh;
-    flex-direction: column;
-    margin: 0;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0;
 }
 
 /* Materialize stuff */
 
-html {
-  color: #c0c0c0;
-}
-
-.sidenav li > a > i, .sidenav li > a, .sidenav li > a li > a, .sidenav li > a > i.material-icons {
+.sidenav li > a > i,
+.sidenav li > a,
+.sidenav li > a li > a,
+.sidenav li > a > i.material-icons {
   color: #fff;
 }
 
@@ -54,10 +56,10 @@ html {
   background-color: #222;
 }
 
-#index-banner, 
-main, 
+#index-banner,
+main,
 section {
-    flex-shrink: 0;
+  flex-shrink: 0;
 }
 
 footer.page-footer {
@@ -102,7 +104,7 @@ footer.page-footer {
 }
 
 .actually-red {
-  color: #ea454b
+  color: #ea454b;
 }
 
 .card {
@@ -115,11 +117,6 @@ a {
 
 .collection {
   background: #222;
-}
-
-nav ul a,
-nav .brand-logo {
-/*  color: #444;*/
 }
 
 p {
@@ -141,6 +138,10 @@ p {
   background-image: url('../images/background1.jpg');
   background-size: cover;
   background-position: center;
+  height: auto !important;
+  min-height: 500px;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
 }
 
 #parallax-section-2 {
@@ -170,11 +171,112 @@ p {
 .parallax-container.small-parallax-container {
   height: 300px;
 }
-  .parallax-container .section {
-    width: 100%;
-  }
 
-@media only screen and (max-width : 992px) {
+.parallax-container .section {
+  width: 100%;
+  top: 0 !important;
+  position: relative;
+  z-index: 2; /* Keep content above overlay */
+}
+
+/* Stronger text contrast */
+#index-banner .white-text {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* Modern button styling */
+#index-banner .btn-large {
+  border-radius: 8px;
+  text-transform: none; /* Disable all caps */
+  letter-spacing: 0.5px;
+  margin: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#index-banner .btn-large:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* Logo glow effect */
+.shadowfilter {
+  -webkit-filter: drop-shadow(0px 0px 5px rgba(255, 255, 255, 1));
+  filter: drop-shadow(0px 0px 5px rgba(255, 255, 255, 1));
+  max-width: 100%;
+  height: auto;
+}
+
+/* Improved spacing */
+.section-padding {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.discord-container {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  padding-bottom: 500px;
+  height: 0;
+}
+
+.discord-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.community-card {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.community-card .btn {
+  margin-top: 1rem;
+  background-color: #1565c0 !important;
+}
+
+.parallax-container .parallax img {
+  display: block !important;
+  opacity: 1 !important;
+}
+
+.shadow-text {
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 1), 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.glow-text {
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 1), 0 0 15px rgba(0, 0, 0, 0.9);
+}
+
+/* Subtle dark overlay for better text contrast over backgrounds */
+.parallax-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3); /* Transparent dark scrim */
+  z-index: 1;
+}
+
+.solid-collection .collection-item {
+  background-color: #212121 !important; /* Materialize grey darken-4 */
+  border-color: #333 !important;
+  transition: background-color 0.2s ease;
+}
+
+.solid-collection .collection-item:hover {
+  background-color: #333 !important;
+}
+
+@media only screen and (max-width: 992px) {
   .parallax-container .section {
     position: relative;
     top: 40%;
@@ -184,7 +286,7 @@ p {
   }
 }
 
-@media only screen and (max-width : 600px) {
+@media only screen and (max-width: 600px) {
   #index-banner .section {
     top: 0;
   }
@@ -197,6 +299,7 @@ p {
 .icon-block {
   padding: 0 15px;
 }
+
 .icon-block .material-icons {
   font-size: inherit;
 }
@@ -206,234 +309,34 @@ p {
   min-height: 100vh;
 }
 
-
-.white-text {
-  color: #fff !important;
-}
-
 /* RiiConnect24 */
 .dropdown-content {
   z-index: 1000;
 }
 
-.spin  {
--webkit-animation: spin 1s linear infinite;
--moz-animation: spin 1s linear infinite;
-animation: spin 1s linear infinite;
+.spin {
+  -webkit-animation: spin 1s linear infinite;
+  -moz-animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
 }
+
 @-moz-keyframes spin {
-100% {
--moz-transform: rotate(360deg);
+  100% {
+    -moz-transform: rotate(360deg);
+  }
 }
-}
+
 @-webkit-keyframes spin {
-100% {
--webkit-transform: rotate(360deg);
+  100% {
+    -webkit-transform: rotate(360deg);
+  }
 }
-}
+
 @keyframes spin {
-100% {
+  100% {
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg);
-}
-}
-
-/* Materialize stuff */
-
-html {
-  color: #c0c0c0;
-}
-
-.sidenav li > a > i, .sidenav li > a, .sidenav li > a li > a, .sidenav li > a > i.material-icons {
-  color: #fff;
-}
-
-.sidenav {
-  background-color: #222;
-}
-
-#index-banner, 
-main, 
-section {
-    flex-shrink: 0;
-}
-
-footer.page-footer {
-  margin: 0 !important;
-  margin-top: auto !important;
-  padding-top: 0;
-}
-
-.footer-copyright {
-  padding: 0 !important;
-  min-height: 40px;
-  display: flex;
-  align-items: center;
-}
-
-.collection .collection-item {
-  background-color: #222;
-  border-bottom: 1px solid #444;
-  padding: 15px 20px;
-  display: block;
-}
-
-.collection.with-header .collection-header {
-  background-color: #222;
-  border-bottom: 1px solid #444;
-}
-
-.blue.darken-3 {
-  background-color: #1565c0 !important;
-}
-.green.accent-4 {
-  background-color: #00c853 !important;
-}
-.orange.accent-4 {
-  background-color: #ffab00 !important;
-}
-.yellow.accent-4 {
-  background-color: #ffd600 !important;
-}
-.red.darken-3 {
-  background-color: #b71c1c !important;
-}
-
-.actually-red {
-  color: #ea454b
-}
-
-.card {
-  background-color: #222;
-}
-
-a {
-  color: #fff;
-}
-
-.collection {
-  background: #222;
-}
-
-nav ul a,
-nav .brand-logo {
-/*  color: #444;*/
-}
-
-p {
-  line-height: 2rem;
-}
-
-.button-collapse {
-  color: #26a69a;
-}
-
-.parallax-container {
-  height: 500px;
-  overflow: hidden;
-  position: relative;
-  background-color: #222; /* Fallback color */
-}
-
-#index-banner {
-  background-image: url('../images/background1.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-#parallax-section-2 {
-  background-image: url('../images/background2.jpg');
-  background-size: cover;
-  background-position: center;
-}
-
-.parallax {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: -1;
-}
-
-.parallax img {
-  opacity: 0;
-  width: 100%;
-  height: auto;
-  min-height: 100%;
-  min-width: 100%;
-  display: block;
-}
-
-.parallax-container.small-parallax-container {
-  height: 300px;
-}
-  .parallax-container .section {
-    width: 100%;
   }
-
-@media only screen and (max-width : 992px) {
-  .parallax-container .section {
-    position: relative;
-    top: 40%;
-  }
-  #index-banner .section {
-    top: 10%;
-  }
-}
-
-@media only screen and (max-width : 600px) {
-  #index-banner .section {
-    top: 0;
-  }
-
-  .shadowfilter {
-    width: 85%;
-  }
-}
-
-.icon-block {
-  padding: 0 15px;
-}
-.icon-block .material-icons {
-  font-size: inherit;
-}
-
-.full-height {
-  min-height: 100%;
-  min-height: 100vh;
-}
-
-
-.white-text {
-  color: #fff !important;
-}
-
-/* RiiConnect24 */
-.dropdown-content {
-  z-index: 1000;
-}
-
-.spin  {
--webkit-animation: spin 1s linear infinite;
--moz-animation: spin 1s linear infinite;
-animation: spin 1s linear infinite;
-}
-@-moz-keyframes spin {
-100% {
--moz-transform: rotate(360deg);
-}
-}
-@-webkit-keyframes spin {
-100% {
--webkit-transform: rotate(360deg);
-}
-}
-@keyframes spin {
-100% {
--webkit-transform: rotate(360deg);
-transform: rotate(360deg);
-}
 }
 
 .barrel-roll {
@@ -497,9 +400,11 @@ transform: rotate(360deg);
 @-webkit-keyframes barrelRoll {
   100% { -webkit-transform: rotate(360deg); }
 }
+
 @-moz-keyframes barrelRoll {
   100% { -moz-transform: rotate(360deg); }
 }
+
 @keyframes barrelRoll {
   100% { transform: rotate(360deg); }
 }

@@ -1,5 +1,6 @@
 {
-    "name": "",
+    "name": "MarioCube",
+    "short_name": "MarioCube",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
