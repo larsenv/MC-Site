@@ -51,3 +51,18 @@ test('canonical URL, social image and sitemap are well formed', async ({ page, r
   expect(sitemap).toContain('<loc>https://mariocube.com/</loc>');
   expect((await request.get('/llms.txt')).ok()).toBeTruthy();
 });
+
+test('404 page and dev server security checks', async ({ request }) => {
+  const missing = await request.get('/definitely-does-not-exist');
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toContain('404');
+
+  const traversal = await request.get('/..%2fpackage.json');
+  expect(traversal.status()).toBe(403);
+
+  const nullByte = await request.get('/index.html%00.png');
+  expect(nullByte.status()).toBe(400);
+
+  const head404 = await request.head('/definitely-does-not-exist');
+  expect(head404.status()).toBe(404);
+});

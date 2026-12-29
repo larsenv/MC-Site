@@ -30,12 +30,24 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.writeHead(405, { 'Allow': 'GET, HEAD', 'X-Content-Type-Options': 'nosniff' });
+    res.end('Method Not Allowed');
+    return;
+  }
+
   const urlPath = (req.url || '/').split('?')[0];
   let decoded;
   try {
     decoded = decodeURIComponent(urlPath);
   } catch {
-    res.writeHead(400);
+    res.writeHead(400, { 'X-Content-Type-Options': 'nosniff' });
+    res.end('Bad Request');
+    return;
+  }
+
+  if (decoded.includes('\0')) {
+    res.writeHead(400, { 'X-Content-Type-Options': 'nosniff' });
     res.end('Bad Request');
     return;
   }
@@ -48,13 +60,30 @@ const server = http.createServer((req, res) => {
 
   let filePath = path.resolve(ROOT, '.' + decoded);
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
-    res.writeHead(403);
+    res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
     res.end('Forbidden');
     return;
   }
 
-  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(filePath, 'index.html');
+  try {
+    if (fs.existsSync(filePath)) {
+      const realRoot = fs.realpathSync(ROOT);
+      const realFile = fs.realpathSync(filePath);
+      if (!realFile.startsWith(realRoot + path.sep) && realFile !== realRoot) {
+        res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
+        res.end('Forbidden');
+        return;
+      }
+      if (fs.statSync(realFile).isDirectory()) {
+        filePath = path.join(realFile, 'index.html');
+      } else {
+        filePath = realFile;
+      }
+    }
+  } catch {
+    res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
+    res.end('Forbidden');
+    return;
   }
 
   if (fs.existsSync(filePath)) {
@@ -71,7 +100,11 @@ const server = http.createServer((req, res) => {
     if (err) {
       const notFound = path.join(ROOT, '404.html');
       if (fs.existsSync(notFound)) {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
+        res.writeHead(404, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+        });
         if (req.method === 'HEAD') {
           res.end();
         } else {
@@ -88,6 +121,7 @@ const server = http.createServer((req, res) => {
       'Content-Type': MIME[ext] || 'application/octet-stream',
       'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
     });
     res.end(req.method === 'HEAD' ? undefined : data);
   });
