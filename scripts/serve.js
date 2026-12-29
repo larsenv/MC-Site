@@ -52,11 +52,15 @@ const server = http.createServer((req, res) => {
     if (err) {
       const notFound = path.join(ROOT, '404.html');
       if (fs.existsSync(notFound)) {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
-        fs.createReadStream(notFound).pipe(res);
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff' });
+        if (req.method === 'HEAD') {
+          res.end();
+        } else {
+          fs.createReadStream(notFound).pipe(res);
+        }
       } else {
-        res.writeHead(404);
-        res.end('Not Found');
+        res.writeHead(404, { 'X-Content-Type-Options': 'nosniff' });
+        res.end();
       }
       return;
     }
