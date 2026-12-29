@@ -47,7 +47,6 @@ body {
 
 .sidenav li > a > i,
 .sidenav li > a,
-.sidenav li > a li > a,
 .sidenav li > a > i.material-icons {
   color: #fff;
 }

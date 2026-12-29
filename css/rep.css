@@ -3,6 +3,7 @@
     src: url('https://mariocube.com/css/RodinNTLGPro-DB-Extended.woff2') format('woff2'),
          url('https://mariocube.com/css/RodinNTLGPro-DB-Extended.woff') format('woff');
     font-weight: 400;
+    font-display: swap;
 }
 
 @font-face {
@@ -10,6 +11,7 @@
     src: url('https://mariocube.com/css/RodinNTLGPro-B-Extended.woff2') format('woff2'),
          url('https://mariocube.com/css/RodinNTLGPro-B-Extended.woff') format('woff');
     font-weight: 700;
+    font-display: swap;
 }
 
 html {
