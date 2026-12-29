@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Initialize Sidenav
   var sidenavElems = document.querySelectorAll('.sidenav');
   M.Sidenav.init(sidenavElems);
-  
+
   // Initialize Parallax
   var parallaxElems = document.querySelectorAll('.parallax');
   M.Parallax.init(parallaxElems, {
@@ -11,24 +11,16 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Standard Konami sequence, with Enter used as the final Start key.
-var konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65, 13];
+var konamiCode = [
+  'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown',
+  'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight',
+  'b', 'a', 'Enter'
+];
 var konamiIndex = 0;
-var _addEvent = function(obj, type, fn) {
-  if (obj.addEventListener) {
-    obj.addEventListener(type, fn, false);
-  } else if (obj.attachEvent) {
-    obj.attachEvent('on' + type, fn);
-  } else {
-    var old = obj['on' + type];
-    obj['on' + type] = function() {
-      if (old) old.apply(this, arguments);
-      fn.apply(this, arguments);
-    };
-  }
-};
-_addEvent(document, 'keydown', function(e) {
-  e = e || window.event;
-  if (e.keyCode === konamiCode[konamiIndex]) {
+
+document.addEventListener('keydown', function(e) {
+  var key = (e.key && e.key.length === 1) ? e.key.toLowerCase() : e.key;
+  if (key === konamiCode[konamiIndex]) {
     konamiIndex++;
     if (konamiIndex === konamiCode.length) {
       document.body.classList.add('barrel-roll');
@@ -46,6 +38,6 @@ _addEvent(document, 'keydown', function(e) {
       konamiIndex = 0;
     }
   } else {
-    konamiIndex = 0;
+    konamiIndex = (key === konamiCode[0]) ? 1 : 0;
   }
 });

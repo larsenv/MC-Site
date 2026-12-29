@@ -19,8 +19,8 @@ test('fonts are loading correctly (no 404s)', async ({ page }) => {
   });
   
   await page.reload();
-  expect(missingResources).not.toContain(expect.stringContaining('.woff'));
-  expect(missingResources).not.toContain(expect.stringContaining('.woff2'));
+  const missingFonts = missingResources.filter(url => /\.woff2?(\?|$)/i.test(url));
+  expect(missingFonts).toEqual([]);
 });
 
 test('Materialize v2.3.3 is loaded', async ({ page }) => {
