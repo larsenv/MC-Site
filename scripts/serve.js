@@ -52,7 +52,7 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  let filePath = path.resolve(ROOT, '.' + decoded);
+  let filePath = path.resolve(ROOT, decoded.replace(/^\/+/, ''));
   if (!filePath.startsWith(ROOT + path.sep) && filePath !== ROOT) {
     res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
     res.end('Forbidden');
@@ -60,16 +60,25 @@ const server = http.createServer((req, res) => {
   }
 
   try {
+    const realRoot = fs.realpathSync(ROOT);
     if (fs.existsSync(filePath)) {
-      const realRoot = fs.realpathSync(ROOT);
-      const realFile = fs.realpathSync(filePath);
+      let realFile = fs.realpathSync(filePath);
       if (!realFile.startsWith(realRoot + path.sep) && realFile !== realRoot) {
         res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
         res.end('Forbidden');
         return;
       }
       if (fs.statSync(realFile).isDirectory()) {
-        filePath = path.join(realFile, 'index.html');
+        const indexPath = path.join(realFile, 'index.html');
+        if (fs.existsSync(indexPath)) {
+          realFile = fs.realpathSync(indexPath);
+          if (!realFile.startsWith(realRoot + path.sep)) {
+            res.writeHead(403, { 'X-Content-Type-Options': 'nosniff' });
+            res.end('Forbidden');
+            return;
+          }
+        }
+        filePath = realFile;
       } else {
         filePath = realFile;
       }
