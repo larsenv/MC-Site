@@ -4,6 +4,11 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
+test('html lang is a valid language tag', async ({ page }) => {
+  const lang = await page.locator('html').getAttribute('lang');
+  expect(lang).toMatch(/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/);
+});
+
 test('tagline does not contain "preserving"', async ({ page }) => {
   const tagline = page.locator('p.tagline');
   await expect(tagline).toContainText('The premier repository for Nintendo Wii and GameCube homebrew, WADs, and files.');

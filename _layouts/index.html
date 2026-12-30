@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page.lang | default: site.lang | default: "en" | replace: "_", "-" }}">
   {% include head.html %}
   <body>
     <!-- Index has its own parallax navigation, so we don't import that here. -->
